@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P2P</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,"Noto Sans Myanmar",sans-serif;background:#f3f6fb;color:#172033}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 15px 36px}
+  header{background:linear-gradient(135deg,#153e8a,#2876d2);color:#fff;padding:25px 20px;border-radius:18px;text-align:center}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:1px}
+  header p{margin:0;font-size:14px;opacity:.95}
+  .card{background:#fff;border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 5px 18px rgba(20,45,90,.08)}
+  h2{font-size:18px;margin:0 0 14px}
+  .methods{display:flex;gap:10px}
+  button{font:inherit;cursor:pointer}
+  .method,.amount{border:1.5px solid #d7dfeb;background:#fff;border-radius:11px;padding:12px;font-weight:700;color:#20304a}
+  .method{flex:1}
+  .method.active,.amount.active{border-color:#2468c7;background:#eaf2ff;color:#1453a5}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .amount{min-height:72px;text-align:center}
+  .amount strong{display:block;font-size:17px;margin-bottom:5px}
+  .amount small{font-size:13px;color:#56657c}
+  label{display:block;font-weight:700;font-size:14px;margin:13px 0 7px}
+  input{width:100%;padding:13px;border:1.5px solid #d7dfeb;border-radius:10px;font:inherit;font-size:16px}
+  .receiver{background:#f6f8fc;padding:13px;border-radius:11px;line-height:1.8}
+  .receiver b{color:#164f9d}
+  .primary{width:100%;border:0;background:#1764c0;color:#fff;padding:14px;border-radius:11px;font-weight:700;margin-top:15px}
+  .secondary{border:1px solid #cbd6e5;background:#fff;color:#234;padding:9px 12px;border-radius:9px;margin-top:8px}
+  .result{display:none;margin-top:14px;background:#eef7f1;border:1px solid #b9dec5;padding:13px;border-radius:11px;line-height:1.8}
+  .notice{font-size:12px;line-height:1.65;color:#667085;margin:14px 3px 0}
+  .muted{color:#68758a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>P2P</h1>
+    <p>ငွေလွှဲဝန်ဆောင်မှုအချက်အလက်</p>
+  </header>
+
+  <section class="card">
+    <h2>၁။ ငွေလွှဲနည်းလမ်းရွေးပါ</h2>
+    <div class="methods">
+      <button class="method active" type="button" data-method="KPay">KBZPay</button>
+      <button class="method" type="button" data-method="WavePay">WavePay</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>၂။ ပမာဏရွေးပါ</h2>
+    <div class="grid" id="amounts">
+      <button class="amount" type="button" data-pay="15000" data-receive="150000"><strong>15,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 150,000</small></button>
+      <button class="amount" type="button" data-pay="25000" data-receive="300000"><strong>25,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 300,000</small></button>
+      <button class="amount" type="button" data-pay="30000" data-receive="400000"><strong>30,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 400,000</small></button>
+      <button class="amount" type="button" data-pay="40000" data-receive="600000"><strong>40,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 600,000</small></button>
+      <button class="amount" type="button" data-pay="50000" data-receive="700000"><strong>50,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 700,000</small></button>
+      <button class="amount" type="button" data-pay="60000" data-receive="850000"><strong>60,000 ကျပ်</strong><small>ဖော်ပြထားသော ပမာဏ 850,000</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>၃။ လက်ခံသူအချက်အလက်</h2>
+    <div class="receiver">
+      ငွေလက်ခံနံပါတ် — <b id="receiverPhone">09698507368</b><br>
+      အမည် — <b>Htay Htay Win</b><br>
+      လက်ခံမည့်အကောင့် — <b id="receiverMethod">KBZPay</b>
+    </div>
+    <button class="secondary" id="copyReceiver" type="button">လက်ခံသူနံပါတ် ကူးယူရန်</button>
+
+    <label for="senderPhone">သင့်ဖုန်းနံပါတ် ထည့်ပါ</label>
+    <input id="senderPhone" type="tel" inputmode="tel" placeholder="ဥပမာ - 09xxxxxxxxx">
+
+    <label for="transactionId">ငွေလွှဲအမှတ် / မှတ်ချက် (မဖြစ်မနေမဟုတ်)</label>
+    <input id="transactionId" type="text" placeholder="ငွေလွှဲပြီးမှ ဖြည့်နိုင်သည်">
+
+    <button class="primary" id="confirm" type="button">အချက်အလက်စစ်ဆေးရန်</button>
+    <div class="result" id="result" aria-live="polite"></div>
+  </section>
+  <p class="notice">သတိပြုရန် — ဤစာမျက်နှာသည် အချက်အလက်ပြသရန်သာဖြစ်ပြီး ငွေလွှဲခြင်း၊ ငွေလက်ခံခြင်း သို့မဟုတ် ငွေပေးချေမှုအတည်ပြုခြင်း မလုပ်ဆောင်ပါ။ ဖော်ပြထားသော လက်ခံမည့်ပမာဏသည် အာမခံထားသောအမြတ် သို့မဟုတ် အာမခံငွေမဟုတ်ပါ။ ငွေမလွှဲမီ ဝန်ဆောင်မှု၏ စည်းကမ်းချက်များနှင့် အကောင့်ပိုင်ရှင်အချက်အလက်ကို သီးခြားအတည်ပြုပါ။</p>
+  <section class="card" style="text-align:center">
+    <b>အဆင်မပြေမှုရှိပါက Viber ကို ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</b>
+    <p style="margin:9px 0 0;color:#1453a5;font-weight:700">Viber — 09698507368</p>
+  </section>
+</div>
+<script>
+let method = "KPay";
+let selected = null;
+const methodButtons = document.querySelectorAll(".method");
+methodButtons.forEach(btn => btn.addEventListener("click", () => {
+  method = btn.dataset.method;
+  methodButtons.forEach(b => b.classList.toggle("active", b === btn));
+  document.getElementById("receiverMethod").textContent = method === "KPay" ? "KBZPay" : "WavePay";
+}));
+document.querySelectorAll(".amount").forEach(btn => btn.addEventListener("click", () => {
+  selected = {pay: btn.dataset.pay, receive: btn.dataset.receive};
+  document.querySelectorAll(".amount").forEach(b => b.classList.toggle("active", b === btn));
+  document.getElementById("result").style.display = "none";
+}));
+document.getElementById("copyReceiver").addEventListener("click", async () => {
+  const number = "09698507368";
+  try { await navigator.clipboard.writeText(number); alert("လက်ခံသူနံပါတ် ကူးယူပြီးပါပြီ"); }
+  catch(e) { alert("လက်ခံသူနံပါတ်: " + number); }
+});
+document.getElementById("confirm").addEventListener("click", () => {
+  const phone = document.getElementById("senderPhone").value.trim();
+  const note = document.getElementById("transactionId").value.trim();
+  const box = document.getElementById("result");
+  if (!selected) { alert("ပမာဏတစ်ခုကို အရင်ရွေးပါ"); return; }
+  if (!phone) { alert("သင့်ဖုန်းနံပါတ်ကို ထည့်ပါ"); return; }
+  box.innerHTML = "<b>ရွေးချယ်ထားသော အချက်အလက်</b><br>" +
+    "ငွေလွှဲနည်း — " + (method === "KPay" ? "KBZPay" : "WavePay") + "<br>" +
+    "ပေးသွင်းမည့်ပမာဏ — " + Number(selected.pay).toLocaleString("en-US") + " ကျပ်<br>" +
+    "ဖော်ပြထားသော ပမာဏ — " + Number(selected.receive).toLocaleString("en-US") + " ကျပ်<br>" +
+    "လက်ခံသူ — Htay Htay Win (09698507368)<br>" +
+    "သင့်ဖုန်းနံပါတ် — " + phone +
+    (note ? "<br>မှတ်ချက် — " + note.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) : "") +
+    "<br><b>မှတ်ချက်:</b> ငွေလွှဲပြီးကြောင်း အတည်ပြုချက် မဟုတ်ပါ။";
+  box.style.display = "block";
+});
+</script>
+</body>
+</html>
